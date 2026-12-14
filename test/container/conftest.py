@@ -17,10 +17,10 @@ def skip_if_php_86_plus(host, reason):
 
 
 def is_php_pre_release(host):
-    """Match Dockerfile pre-release gates (alpha/beta/RC), not a fixed minor version."""
-    php_v = host.run('php -v').stdout.lower()
-    if 'alpha' in php_v or 'beta' in php_v:
-        return True
+    """Match Dockerfile pre-release gates (alpha/beta/RC), not a fixed minor version.
+
+    Only look at PHP's own version, `php -v` also lists pre-release extensions such as Xdebug.
+    """
     version = host.run('php -r "echo PHP_VERSION;"').stdout.strip().lower()
     return 'alpha' in version or 'beta' in version or 'rc' in version
 
