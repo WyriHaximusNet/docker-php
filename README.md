@@ -8,7 +8,7 @@
 # Images
 
 This repo builds two different images, plus a `-dev` image for each containing [`composer`](https://getcomposer.org/), 
-bash, git, ssh, strace, gdb, make, and [`xdebug`](https://xdebug.org/) (up to PHP 8.5), and a `-root` image for all `*(-dev)` images where the default user is root. All the images
+bash, git, ssh, strace, gdb, make, and [`xdebug`](https://xdebug.org/) (3.6 pre-release on PHP 8.6), and a `-root` image for all `*(-dev)` images where the default user is root. All the images
 are based on [`Alpine Linux`](https://alpinelinux.org/) and [`Debian Linux`](https://www.debian.org/). All images come with 
 extensions used to increase the performance of [`ReactPHP`](https://reactphp.org/) (such as event loop extensions). Such extensions 
 are highlighted **build** in the extensions list below. All the `Alpine Linux` images are scanned for vulnerabilities, and not pushed 
@@ -124,7 +124,7 @@ Both versions come with the following list of non-non-blocking related (core-) e
 * pgsql
 * Phar
 * posix
-* protobuf (Up to PHP 8.5)
+* protobuf (5.38 pre-release on PHP 8.6)
 * random
 * readline
 * Reflection
