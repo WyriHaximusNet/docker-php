@@ -7,5 +7,94 @@
     "managerFilePatterns": [
       "Dockerfile-.*"
     ]
-  }
+  },
+  "customDatasources": {
+    "pecl": {
+      "defaultRegistryUrlTemplate": "https://pecl.php.net/package/{{packageName}}",
+      "format": "html",
+      "transformTemplates": [
+        "{\"releases\": [releases[$contains(version, /^\\/get\\/.+\\.tgz$/)].{\"version\": $replace(version, /^\\/get\\/.+-([^-]+)\\.tgz$/, \"$1\")}]}"
+      ]
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "PHP extensions installed with PIE",
+      "managerFilePatterns": [
+        "/^Dockerfile-/",
+        "/^src/php/utils/docker/"
+      ],
+      "matchStrings": [
+        "pie install (?<depName>[a-z0-9_.-]+/[a-z0-9_.-]+):(?<currentValue>[^\\s;]+)"
+      ],
+      "datasourceTemplate": "packagist"
+    },
+    {
+      "customType": "regex",
+      "description": "PHP extensions installed from PECL with install-php-extensions",
+      "managerFilePatterns": [
+        "/^Dockerfile-/",
+        "/^src/php/utils/docker/"
+      ],
+      "matchStringsStrategy": "recursive",
+      "matchStrings": [
+        "install-php-extensions [^;&|\\n\\\\]+",
+        "\\s(?<depName>[a-z_]+)-(?<currentValue>\\d[^\\s;]*)"
+      ],
+      "datasourceTemplate": "custom.pecl",
+      "versioningTemplate": "pep440"
+    },
+    {
+      "customType": "regex",
+      "description": "wait-for script in the Alpine images",
+      "managerFilePatterns": [
+        "/^Dockerfile-/"
+      ],
+      "matchStrings": [
+        "raw\\.githubusercontent\\.com/(?<depName>eficode/wait-for)/(?<currentValue>v[^/]+)/"
+      ],
+      "packageNameTemplate": "https://github.com/{{{depName}}}",
+      "datasourceTemplate": "git-tags"
+    },
+    {
+      "customType": "regex",
+      "description": "wait-for-it script in the Debian images, it has no tags so this follows the master branch by commit",
+      "managerFilePatterns": [
+        "/^Dockerfile-/"
+      ],
+      "matchStrings": [
+        "raw\\.githubusercontent\\.com/(?<depName>vishnubob/wait-for-it)/(?<currentDigest>[a-f0-9]{40})/"
+      ],
+      "packageNameTemplate": "https://github.com/{{{depName}}}",
+      "currentValueTemplate": "master",
+      "datasourceTemplate": "git-refs"
+    },
+    {
+      "customType": "regex",
+      "description": "Docker images used in scripts, the Makefile, and workflow run steps",
+      "managerFilePatterns": [
+        "/^Makefile$/",
+        "/^test-[^/]+\\.sh$/",
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "\\s(?<depName>aquasec/trivy|renatomefi/docker-testinfra):(?<currentValue>[^\\s@]+)",
+        "--rm -it (?<depName>hadolint/hadolint):(?<currentValue>[^\\s@]+)"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Composer versioning does not understand Xdebug pre-releases like 3.6.0alpha1",
+      "matchDatasources": [
+        "packagist"
+      ],
+      "matchPackageNames": [
+        "xdebug/xdebug"
+      ],
+      "versioning": "pep440"
+    }
+  ]
 }

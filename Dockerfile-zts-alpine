@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:experimental
+# syntax=docker/dockerfile:1.28.0
 ARG PHP_VERSION=7.4
 ARG OS_VERSION=alpine3.11
 ARG SRC_IMAGE=zts
@@ -46,7 +46,7 @@ RUN set -x \
     && adduser -u 1000 -D -G app app --home /opt/app \
     && touch /.you-are-in-a-wyrihaximus.net-php-docker-image
 
-COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+COPY --from=mlocati/php-extension-installer:2.13.3 /usr/bin/install-php-extensions /usr/local/bin/
 
 FROM base AS zts-slim-root
 ARG PHP_VERSION
@@ -64,21 +64,21 @@ COPY --from=ghcr.io/php/pie:1.6.3-bin /pie /usr/bin/pie
 RUN rm /usr/local/etc/php/conf.d/jit.ini && \
 	apk add --no-cache $PHPIZE_DEPS oniguruma-dev \
     && install-php-extensions pcntl pgsql pdo pdo_pgsql bcmath zip gmp iconv opcache intl sockets ffi mbstring \
-    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else install-php-extensions opentelemetry ; fi \
-    # Only the protobuf 5.38 pre-releases compile on PHP 8.6, go back to plain protobuf once 5.38.0 is stable
-    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else if [ $(php -v | grep "PHP 8\.6" | wc -l) != 0 ] ; then install-php-extensions "protobuf-^5.38" ; else install-php-extensions protobuf ; fi ; fi \
-    && if [ $(php -v | grep "PHP 8\.[56789]" | wc -l) != 0 ] ; then true ; else install-php-extensions grpc; fi \
+    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else install-php-extensions opentelemetry-1.4.2 ; fi \
+    # Only the protobuf 5.38 pre-releases compile on PHP 8.6, use one version for all again once 5.38.0 is stable
+    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else if [ $(php -v | grep "PHP 8\.6" | wc -l) != 0 ] ; then install-php-extensions protobuf-5.38.0RC1 ; else install-php-extensions protobuf-5.37.0 ; fi ; fi \
+    && if [ $(php -v | grep "PHP 8\.[56789]" | wc -l) != 0 ] ; then true ; else install-php-extensions grpc-1.86.0; fi \
     && (install-php-extensions random || true) \
-    && pie install pecl/parallel \
-    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else pie install osmanov/pecl-eio && rm -f /usr/local/etc/php/conf.d/docker-php-ext-eio.ini && docker-php-ext-enable --ini-name zzz-eio.ini eio ; fi \
-    && pie install osmanov/pecl-event \
+    && pie install pecl/parallel:v1.2.15 \
+    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else pie install osmanov/pecl-eio:4.0.1 && rm -f /usr/local/etc/php/conf.d/docker-php-ext-eio.ini && docker-php-ext-enable --ini-name zzz-eio.ini eio ; fi \
+    && pie install osmanov/pecl-event:4.0.1 \
     && rm -f /usr/local/etc/php/conf.d/docker-php-ext-event.ini \
     # To ensure ext-socket loads before ext-event
     && docker-php-ext-enable --ini-name zzzzz-event.ini event \
-    && pie install amphp/uv \
+    && pie install amphp/uv:v0.3.1 \
     && apk del --no-network --no-cache $PHPIZE_DEPS \
     && apk add --no-cache make \
-    && wget -q -O - https://raw.githubusercontent.com/eficode/wait-for/master/wait-for > /bin/wait-for \
+    && wget -q -O - https://raw.githubusercontent.com/eficode/wait-for/v2.2.3/wait-for > /bin/wait-for \
     && chmod +x /bin/wait-for \
     && rm -rf /tmp/* \
     && chmod +x /usr/local/bin/docker-php-entrypoint-with-stack
@@ -105,7 +105,7 @@ COPY src/php/utils/docker/alpine/dev-mode /usr/local/bin/dev-mode
 RUN if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else dev-mode; fi && rm -rf /usr/local/bin/dev-mode
 
 # Install composer
-COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11.3 /usr/bin/composer /usr/local/bin/composer
 
 RUN apk add --no-cache docker patch && addgroup app docker
 
@@ -121,7 +121,7 @@ COPY src/php/utils/docker/alpine/dev-mode /usr/local/bin/dev-mode
 RUN if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else dev-mode; fi && rm -rf /usr/local/bin/dev-mode
 
 # Install composer
-COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11.3 /usr/bin/composer /usr/local/bin/composer
 
 RUN apk add --no-cache docker patch && addgroup app docker
 

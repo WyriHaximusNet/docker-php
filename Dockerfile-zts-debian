@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:experimental
+# syntax=docker/dockerfile:1.28.0
 ARG PHP_VERSION=7.4
 ARG OS_VERSION=buster
 ARG SRC_IMAGE=zts
@@ -21,7 +21,7 @@ RUN set -x \
     && adduser --uid 1000 --gid 1000 --disabled-password app --home /opt/app \
     && touch /.you-are-in-a-wyrihaximus.net-php-docker-image
 
-COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+COPY --from=mlocati/php-extension-installer:2.13.3 /usr/bin/install-php-extensions /usr/local/bin/
 
 FROM base AS zts-slim-root
 ARG PHP_VERSION
@@ -65,18 +65,18 @@ RUN rm /usr/local/etc/php/conf.d/jit.ini && \
         $PHPIZE_DEPS \
     && docker-php-ext-install -j$(nproc) pcntl pgsql pdo pdo_pgsql bcmath zip gmp iconv intl sockets ffi mbstring \
     && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else (docker-php-ext-install -j$(nproc) random || true) ; fi \
-    && pie install pecl/parallel \
-    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else install-php-extensions opentelemetry event ; fi \
-    # Only the protobuf 5.38 pre-releases compile on PHP 8.6, go back to plain protobuf once 5.38.0 is stable
-    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else if [ $(php -v | grep "PHP 8\.6" | wc -l) != 0 ] ; then install-php-extensions "protobuf-^5.38" ; else install-php-extensions protobuf ; fi ; fi \
-    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else install-php-extensions eio || true ; fi \
-    && if [ $(php -v | grep "PHP 8\.[56789]" | wc -l) != 0 ] ; then true ; else install-php-extensions grpc; fi \
+    && pie install pecl/parallel:v1.2.15 \
+    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else install-php-extensions opentelemetry-1.4.2 event-4.0.1 ; fi \
+    # Only the protobuf 5.38 pre-releases compile on PHP 8.6, use one version for all again once 5.38.0 is stable
+    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else if [ $(php -v | grep "PHP 8\.6" | wc -l) != 0 ] ; then install-php-extensions protobuf-5.38.0RC1 ; else install-php-extensions protobuf-5.37.0 ; fi ; fi \
+    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else install-php-extensions eio-4.0.1 || true ; fi \
+    && if [ $(php -v | grep "PHP 8\.[56789]" | wc -l) != 0 ] ; then true ; else install-php-extensions grpc-1.86.0; fi \
     && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else docker-php-ext-enable --ini-name zzz-eio.ini eio ; fi \
     && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else docker-php-ext-enable --ini-name zzzzz-event.ini event ; fi \
-    && pie install amphp/uv \
+    && pie install amphp/uv:v0.3.1 \
     && yes | apt-get purge $PHPIZE_DEPS \
     && apt-get update && yes | apt-get install make \
-    && wget -q -O - https://raw.githubusercontent.com/vishnubob/wait-for-it/master/wait-for-it.sh > /bin/wait-for \
+    && wget -q -O - https://raw.githubusercontent.com/vishnubob/wait-for-it/5a33b169b5079a67bcd936ed1f532e30bf87dbd8/wait-for-it.sh > /bin/wait-for \
     && chmod +x /bin/wait-for \
     && rm -rf /tmp/* \
     && chmod +x /usr/local/bin/docker-php-entrypoint-with-stack
@@ -107,7 +107,7 @@ RUN if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 
     && yes | apt-get install make patch
 
 # Install composer
-COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11.3 /usr/bin/composer /usr/local/bin/composer
 
 
 ENTRYPOINT ["docker-php-entrypoint-with-stack"]
@@ -126,7 +126,7 @@ RUN if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 
     && yes | apt-get install make patch
 
 # Install composer
-COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11.3 /usr/bin/composer /usr/local/bin/composer
 
 
 ENTRYPOINT ["docker-php-entrypoint-with-stack"]

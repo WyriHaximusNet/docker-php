@@ -24,11 +24,11 @@ case "$1" in
 		fi
 
 		    yes | apt-get install "linux-headers-$ARCH"
-		# Only the Xdebug 3.6 pre-releases support PHP 8.6, go back to plain xdebug/xdebug once 3.6.0 is stable
+		# Only the Xdebug 3.6 pre-releases support PHP 8.6, use one version for all again once 3.6.0 is stable
 		if [ $(php -v | grep "PHP 8\.6" | wc -l) != 0 ] ; then
-			pie install "xdebug/xdebug:~3.6.0@alpha"
+			pie install xdebug/xdebug:3.6.0alpha1
 		else
-			pie install xdebug/xdebug
+			pie install xdebug/xdebug:3.5.2
 		fi
 		docker-php-ext-enable xdebug
 		yes | apt-get purge $PHPIZE_DEPS
