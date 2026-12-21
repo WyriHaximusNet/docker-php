@@ -61,7 +61,7 @@ COPY --from=ghcr.io/php/pie:1.6.4-bin /pie /usr/bin/pie
 
 RUN apk add --no-cache $PHPIZE_DEPS oniguruma-dev \
     && install-php-extensions pcntl pgsql pdo pdo_pgsql bcmath zip gmp iconv opcache intl sockets ffi mbstring \
-    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else install-php-extensions opentelemetry-1.4.2 ; fi \
+    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else install-php-extensions opentelemetry-1.5.0 ; fi \
     # Only the protobuf 5.38 pre-releases compile on PHP 8.6, use one version for all again once 5.38.0 is stable
     && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else if [ $(php -v | grep "PHP 8\.6" | wc -l) != 0 ] ; then install-php-extensions protobuf-5.38.0RC1 ; else install-php-extensions protobuf-5.37.0 ; fi ; fi \
     && if [ $(php -v | grep "PHP 8\.[56789]" | wc -l) != 0 ] ; then true ; else install-php-extensions grpc-1.86.0; fi \
