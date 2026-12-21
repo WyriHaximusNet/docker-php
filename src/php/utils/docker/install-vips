@@ -1,0 +1,14 @@
+#!/bin/sh
+#
+# Builds ext-vips from source and enables it, extra compiler flags can be passed in CFLAGS.
+#
+# ext-vips has no PIE package and its tags stop at 1.0.10, so this builds 1.0.13 from a commit on its master branch.
+
+set -eu
+
+src=/tmp/vips
+mkdir -p "$src"
+wget -q -O "$src.tar.gz" https://github.com/libvips/php-vips-ext/archive/b05b5c5ac4de172bd3fb0d1cfe063384a94cedbb.tar.gz
+tar xzf "$src.tar.gz" --strip-components=1 -C "$src"
+docker-php-ext-install -j"$(nproc)" "$src"
+rm -rf "$src" "$src.tar.gz"

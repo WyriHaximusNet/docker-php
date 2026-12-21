@@ -8,15 +8,6 @@
       "Dockerfile-.*"
     ]
   },
-  "customDatasources": {
-    "pecl": {
-      "defaultRegistryUrlTemplate": "https://pecl.php.net/package/{{packageName}}",
-      "format": "html",
-      "transformTemplates": [
-        "{\"releases\": [releases[$contains(version, /^\\/get\\/.+\\.tgz$/)].{\"version\": $replace(version, /^\\/get\\/.+-([^-]+)\\.tgz$/, \"$1\")}]}"
-      ]
-    }
-  },
   "customManagers": [
     {
       "customType": "regex",
@@ -32,18 +23,29 @@
     },
     {
       "customType": "regex",
-      "description": "PHP extensions installed from PECL with install-php-extensions",
+      "description": "protobuf built from GitHub on PHP 8.6 by install-protobuf until 5.38.0 is on Packagist, protobuf release v38.0-rc1 is PHP extension 5.38.0RC1",
       "managerFilePatterns": [
-        "/^Dockerfile-/",
-        "/^src/php/utils/docker/"
+        "/^src/php/utils/docker/install-protobuf$/"
       ],
-      "matchStringsStrategy": "recursive",
       "matchStrings": [
-        "install-php-extensions [^;&|\\n\\\\]+",
-        "\\s(?<depName>[a-z_]+)-(?<currentValue>\\d[^\\s;]*)"
+        "github\\.com/(?<depName>protocolbuffers/protobuf)/archive/refs/tags/(?<currentValue>v[^/\\s]+)\\.tar\\.gz"
       ],
-      "datasourceTemplate": "custom.pecl",
-      "versioningTemplate": "pep440"
+      "packageNameTemplate": "https://github.com/{{{depName}}}",
+      "datasourceTemplate": "git-tags",
+      "versioningTemplate": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?(?:-rc(?<prerelease>\\d+))?$"
+    },
+    {
+      "customType": "regex",
+      "description": "ext-vips built by install-vips, it has no PIE package and its tags stop at 1.0.10, so this follows the master branch by commit",
+      "managerFilePatterns": [
+        "/^src/php/utils/docker/install-vips$/"
+      ],
+      "matchStrings": [
+        "github\\.com/(?<depName>libvips/php-vips-ext)/archive/(?<currentDigest>[a-f0-9]{40})\\.tar\\.gz"
+      ],
+      "packageNameTemplate": "https://github.com/{{{depName}}}",
+      "currentValueTemplate": "master",
+      "datasourceTemplate": "git-refs"
     },
     {
       "customType": "regex",
