@@ -1,0 +1,23 @@
+#!/bin/sh
+#
+# Installs ext-protobuf.
+#
+# protobuf 5.37 doesn't compile on PHP 8.6, and 5.38 isn't on Packagist yet. So from 8.6 on this builds
+# the 5.38 release candidate from GitHub: protobuf release v38.0-rc1 is PHP extension 5.38.0RC1.
+# Once google/protobuf-ext has 5.38.0, install that with PIE on every PHP version and remove this script.
+
+set -eu
+
+if php -r 'exit(PHP_VERSION_ID >= 80600 ? 0 : 1);'; then
+    src=/tmp/protobuf
+    mkdir -p "$src"
+    wget -q -O "$src.tar.gz" https://github.com/protocolbuffers/protobuf/archive/refs/tags/v38.0-rc1.tar.gz
+    tar xzf "$src.tar.gz" --strip-components=1 -C "$src"
+    # The extension's build needs utf8_range, which the release keeps outside the extension's directory
+    mkdir -p "$src/php/ext/google/protobuf/third_party"
+    cp -R "$src/third_party/utf8_range" "$src/php/ext/google/protobuf/third_party/"
+    docker-php-ext-install -j"$(nproc)" "$src/php/ext/google/protobuf"
+    rm -rf "$src" "$src.tar.gz"
+else
+    pie install google/protobuf-ext:v5.37.0
+fi
