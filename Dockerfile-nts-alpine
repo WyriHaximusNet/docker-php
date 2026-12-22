@@ -77,7 +77,7 @@ RUN apk add --no-cache $PHPIZE_DEPS linux-headers oniguruma-dev \
     && strip --strip-all $(php-config --extension-dir)/*.so \
     && apk del --no-network --no-cache $PHPIZE_DEPS linux-headers \
     && apk add --no-cache make \
-    && wget -q -O - https://raw.githubusercontent.com/eficode/wait-for/v2.2.3/wait-for > /bin/wait-for \
+    && wget -q -O - https://raw.githubusercontent.com/eficode/wait-for/v2.2.4/wait-for > /bin/wait-for \
     && chmod +x /bin/wait-for \
     && rm -rf /tmp/* /usr/local/bin/install-protobuf \
     && chmod +x /usr/local/bin/docker-php-entrypoint-with-stack
