@@ -108,7 +108,7 @@ RUN if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 
     && rm /usr/local/etc/php/conf.d/jit.ini
 
 # Install composer
-COPY --from=composer:2.11.3 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11.4 /usr/bin/composer /usr/local/bin/composer
 
 
 ENTRYPOINT ["docker-php-entrypoint-with-stack"]
@@ -128,7 +128,7 @@ RUN if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 
     && rm /usr/local/etc/php/conf.d/jit.ini
 
 # Install composer
-COPY --from=composer:2.11.3 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11.4 /usr/bin/composer /usr/local/bin/composer
 
 ENTRYPOINT ["docker-php-entrypoint-with-stack"]
 
