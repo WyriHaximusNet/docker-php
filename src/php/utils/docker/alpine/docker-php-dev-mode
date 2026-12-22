@@ -34,7 +34,7 @@ case "$1" in
 		if [ $(php -v | grep "PHP 8\.6" | wc -l) != 0 ] ; then
 			pie install xdebug/xdebug:3.6.0alpha1
 		else
-			pie install xdebug/xdebug:3.5.2
+			pie install xdebug/xdebug:3.5.3
 		fi
 		docker-php-ext-enable xdebug
 		apk del $apkDel
