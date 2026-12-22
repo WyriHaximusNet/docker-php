@@ -14,7 +14,7 @@ clean-tags:
 	rm ${current_dir}/docker-image/build.tags || true
 
 lint:
-	docker run -v ${current_dir}:/project:ro --workdir=/project --rm -it hadolint/hadolint:v2.16.1-debian hadolint /project/Dockerfile-*
+	docker run -v ${current_dir}:/project:ro --workdir=/project --rm -it hadolint/hadolint:v2.17.0-debian hadolint /project/Dockerfile-*
 
 build-all:
 	PHP=$(shell docker run --rm wyrihaximusgithubactions/supported-php-versions:v1 | php -r 'echo explode("::set-output name=versions::", stream_get_contents(STDIN))[1];') \
