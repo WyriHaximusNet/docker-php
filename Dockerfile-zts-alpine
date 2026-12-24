@@ -68,7 +68,7 @@ RUN rm /usr/local/etc/php/conf.d/jit.ini && \
     && install-php-extensions pcntl pgsql pdo pdo_pgsql bcmath zip gmp iconv opcache intl sockets ffi mbstring \
     && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else pie install open-telemetry/ext-opentelemetry:1.5.0 ; fi \
     && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else install-protobuf ; fi \
-    && if [ $(php -v | grep "PHP 8\.[56789]" | wc -l) != 0 ] ; then true ; else pie install grpc/grpc-php-ext:v1.86.0 ; fi \
+    && if [ $(php -v | grep "PHP 8\.[56789]" | wc -l) != 0 ] ; then true ; else pie install grpc/grpc-php-ext:v1.86.1 ; fi \
     && (install-php-extensions random || true) \
     && pie install pecl/parallel:v1.2.15 \
     && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else pie install osmanov/pecl-eio:4.0.1 && rm -f /usr/local/etc/php/conf.d/docker-php-ext-eio.ini && docker-php-ext-enable --ini-name zzz-eio.ini eio ; fi \
