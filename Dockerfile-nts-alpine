@@ -45,7 +45,7 @@ RUN set -x \
     && adduser -u 1000 -D -G app app --home /opt/app \
     && touch /.you-are-in-a-wyrihaximus.net-php-docker-image
 
-COPY --from=mlocati/php-extension-installer:2.13.3 /usr/bin/install-php-extensions /usr/local/bin/
+COPY --from=mlocati/php-extension-installer:2.13.4 /usr/bin/install-php-extensions /usr/local/bin/
 
 FROM base AS nts-slim-root
 ARG PHP_VERSION
