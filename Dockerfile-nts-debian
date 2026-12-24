@@ -75,7 +75,7 @@ RUN yes | apt-get install \
     && strip --strip-all $(php-config --extension-dir)/*.so \
     && yes | apt-get purge $PHPIZE_DEPS \
     && apt-get update && yes | apt-get install make \
-    && wget -q -O - https://raw.githubusercontent.com/vishnubob/wait-for-it/5a33b169b5079a67bcd936ed1f532e30bf87dbd8/wait-for-it.sh > /bin/wait-for \
+    && wget -q -O - https://raw.githubusercontent.com/vishnubob/wait-for-it/81b1373f17855a4dc21156cfe1694c31d7d1792e/wait-for-it.sh > /bin/wait-for \
     && chmod +x /bin/wait-for \
     && rm -rf /tmp/* /usr/local/bin/install-protobuf \
     && chmod +x /usr/local/bin/docker-php-entrypoint-with-stack
