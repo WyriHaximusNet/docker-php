@@ -67,7 +67,7 @@ RUN apk add --no-cache $PHPIZE_DEPS linux-headers oniguruma-dev \
     && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else install-protobuf ; fi \
     && if [ $(php -v | grep "PHP 8\.[56789]" | wc -l) != 0 ] ; then true ; else pie install grpc/grpc-php-ext:v1.86.1 ; fi \
     && (install-php-extensions random || true) \
-    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else pie install osmanov/pecl-eio:4.0.1 && rm -f /usr/local/etc/php/conf.d/docker-php-ext-eio.ini && docker-php-ext-enable --ini-name zzz-eio.ini eio ; fi \
+    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else pie install osmanov/pecl-eio:4.0.2 && rm -f /usr/local/etc/php/conf.d/docker-php-ext-eio.ini && docker-php-ext-enable --ini-name zzz-eio.ini eio ; fi \
     && pie install osmanov/pecl-event:4.0.1 \
     && rm -f /usr/local/etc/php/conf.d/docker-php-ext-event.ini \
     # To ensure ext-socket loads before ext-event
