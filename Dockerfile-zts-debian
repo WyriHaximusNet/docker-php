@@ -67,7 +67,7 @@ RUN rm /usr/local/etc/php/conf.d/jit.ini && \
     && docker-php-ext-install -j$(nproc) pcntl pgsql pdo pdo_pgsql bcmath zip gmp iconv intl sockets ffi mbstring \
     && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else (docker-php-ext-install -j$(nproc) random || true) ; fi \
     && pie install pecl/parallel:v1.2.15 \
-    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else pie install open-telemetry/ext-opentelemetry:1.5.0 && pie install osmanov/pecl-event:4.0.1 && rm -f /usr/local/etc/php/conf.d/docker-php-ext-event.ini ; fi \
+    && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else pie install open-telemetry/ext-opentelemetry:1.5.0 && pie install osmanov/pecl-event:4.0.2 && rm -f /usr/local/etc/php/conf.d/docker-php-ext-event.ini ; fi \
     && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else install-protobuf ; fi \
     && if [ $(php -v | head -1 | grep -E "alpha|ALPHA|beta|BETA|rc|RC" | wc -l) != 0 ] ; then true ; else pie install osmanov/pecl-eio:4.0.1 && rm -f /usr/local/etc/php/conf.d/docker-php-ext-eio.ini ; fi \
     && if [ $(php -v | grep "PHP 8\.[56789]" | wc -l) != 0 ] ; then true ; else pie install grpc/grpc-php-ext:v1.86.1 ; fi \
