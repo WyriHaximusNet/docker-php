@@ -233,8 +233,8 @@ The following table lists when each base tag was last pushed to [Docker Hub](htt
 | `8.3-zts-alpine3.18` | 2024-09-22 09:37 UTC |
 | `8.3-zts-alpine3.17` | 2024-04-11 05:50 UTC |
 | `8.3-zts-bullseye` | 2024-02-02 06:19 UTC |
-| `8.3-zts-debian` | 2026-12-25 17:34 UTC |
-| `8.3-zts-trixie` | 2026-12-25 17:35 UTC |
+| `8.3-zts-debian` | 2026-12-27 11:42 UTC |
+| `8.3-zts-trixie` | 2026-12-27 11:42 UTC |
 | `8.2-nts-alpine` | 2026-12-25 16:47 UTC |
 | `8.2-nts-alpine3.25` | 2026-12-25 16:33 UTC |
 | `8.2-nts-alpine3.24` | 2026-12-27 11:25 UTC |
