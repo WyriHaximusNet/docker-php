@@ -161,21 +161,21 @@ The following table lists when each base tag was last pushed to [Docker Hub](htt
 
 | Tag | Last pushed (UTC) |
 |-----|-------------------|
-| `8.6-nts-alpine` | 2026-12-30 23:33 UTC |
+| `8.6-nts-alpine` | 2026-12-31 10:58 UTC |
 | `8.6-nts-alpine3.25` | 2026-12-31 10:50 UTC |
-| `8.6-nts-alpine3.24` | 2026-12-30 23:35 UTC |
-| `8.6-nts-alpine3.23` | 2026-12-30 23:32 UTC |
+| `8.6-nts-alpine3.24` | 2027-01-01 12:14 UTC |
+| `8.6-nts-alpine3.23` | 2026-12-31 10:57 UTC |
 | `8.6-nts-debian` | 2026-12-31 10:43 UTC |
 | `8.6-nts-trixie` | 2026-12-31 10:33 UTC |
 | `8.6-zts-alpine` | 2026-12-31 10:53 UTC |
-| `8.6-zts-alpine3.25` | 2026-12-30 23:26 UTC |
-| `8.6-zts-alpine3.24` | 2026-12-30 23:26 UTC |
-| `8.6-zts-alpine3.23` | 2026-12-30 23:37 UTC |
+| `8.6-zts-alpine3.25` | 2026-12-31 10:56 UTC |
+| `8.6-zts-alpine3.24` | 2027-01-01 12:15 UTC |
+| `8.6-zts-alpine3.23` | 2026-12-31 10:57 UTC |
 | `8.6-zts-debian` | 2026-12-31 10:28 UTC |
 | `8.6-zts-trixie` | 2026-12-31 10:42 UTC |
 | `8.5-nts-alpine` | 2026-12-31 10:49 UTC |
-| `8.5-nts-alpine3.25` | 2026-12-30 23:30 UTC |
-| `8.5-nts-alpine3.24` | 2026-12-31 10:42 UTC |
+| `8.5-nts-alpine3.25` | 2026-12-31 10:57 UTC |
+| `8.5-nts-alpine3.24` | 2027-01-01 12:15 UTC |
 | `8.5-nts-alpine3.23` | 2026-12-31 10:52 UTC |
 | `8.5-nts-alpine3.22` | 2026-09-24 07:15 UTC |
 | `8.5-nts-alpine3.21` | 2026-02-28 06:30 UTC |
@@ -183,15 +183,15 @@ The following table lists when each base tag was last pushed to [Docker Hub](htt
 | `8.5-nts-trixie` | 2026-12-31 10:46 UTC |
 | `8.5-zts-alpine` | 2026-12-31 10:53 UTC |
 | `8.5-zts-alpine3.25` | 2026-12-31 10:50 UTC |
-| `8.5-zts-alpine3.24` | 2026-12-31 10:47 UTC |
+| `8.5-zts-alpine3.24` | 2027-01-01 12:25 UTC |
 | `8.5-zts-alpine3.23` | 2026-12-31 10:53 UTC |
 | `8.5-zts-alpine3.22` | 2026-09-24 07:08 UTC |
 | `8.5-zts-alpine3.21` | 2026-03-19 06:45 UTC |
 | `8.5-zts-debian` | 2026-12-31 10:39 UTC |
 | `8.5-zts-trixie` | 2026-12-31 10:40 UTC |
 | `8.4-nts-alpine` | 2026-12-31 10:43 UTC |
-| `8.4-nts-alpine3.25` | 2026-12-30 23:35 UTC |
-| `8.4-nts-alpine3.24` | 2026-12-31 10:45 UTC |
+| `8.4-nts-alpine3.25` | 2026-12-31 10:58 UTC |
+| `8.4-nts-alpine3.24` | 2027-01-01 12:14 UTC |
 | `8.4-nts-alpine3.23` | 2026-12-31 10:43 UTC |
 | `8.4-nts-alpine3.22` | 2026-09-24 07:16 UTC |
 | `8.4-nts-alpine3.21` | 2026-03-19 06:52 UTC |
@@ -200,8 +200,8 @@ The following table lists when each base tag was last pushed to [Docker Hub](htt
 | `8.4-nts-debian` | 2026-12-31 10:43 UTC |
 | `8.4-nts-trixie` | 2026-12-31 10:38 UTC |
 | `8.4-zts-alpine` | 2026-12-31 10:50 UTC |
-| `8.4-zts-alpine3.25` | 2026-12-30 23:35 UTC |
-| `8.4-zts-alpine3.24` | 2026-12-30 23:26 UTC |
+| `8.4-zts-alpine3.25` | 2026-12-31 10:56 UTC |
+| `8.4-zts-alpine3.24` | 2027-01-01 12:14 UTC |
 | `8.4-zts-alpine3.23` | 2026-12-31 10:49 UTC |
 | `8.4-zts-alpine3.22` | 2026-09-24 07:15 UTC |
 | `8.4-zts-alpine3.21` | 2026-03-19 06:46 UTC |
@@ -211,7 +211,7 @@ The following table lists when each base tag was last pushed to [Docker Hub](htt
 | `8.4-zts-trixie` | 2026-12-31 10:43 UTC |
 | `8.3-nts-alpine` | 2026-12-31 10:50 UTC |
 | `8.3-nts-alpine3.25` | 2026-12-31 10:49 UTC |
-| `8.3-nts-alpine3.24` | 2026-12-31 10:50 UTC |
+| `8.3-nts-alpine3.24` | 2027-01-01 12:15 UTC |
 | `8.3-nts-alpine3.23` | 2026-12-31 10:45 UTC |
 | `8.3-nts-alpine3.22` | 2026-07-25 21:20 UTC |
 | `8.3-nts-alpine3.21` | 2026-03-19 06:45 UTC |
@@ -224,8 +224,8 @@ The following table lists when each base tag was last pushed to [Docker Hub](htt
 | `8.3-nts-trixie` | 2026-12-31 10:41 UTC |
 | `8.3-zts-alpine` | 2026-12-31 10:48 UTC |
 | `8.3-zts-alpine3.25` | 2026-12-31 10:54 UTC |
-| `8.3-zts-alpine3.24` | 2026-12-31 10:43 UTC |
-| `8.3-zts-alpine3.23` | 2026-12-30 23:25 UTC |
+| `8.3-zts-alpine3.24` | 2027-01-01 12:16 UTC |
+| `8.3-zts-alpine3.23` | 2026-12-31 10:57 UTC |
 | `8.3-zts-alpine3.22` | 2026-07-25 21:13 UTC |
 | `8.3-zts-alpine3.21` | 2026-03-19 06:45 UTC |
 | `8.3-zts-alpine3.20` | 2025-09-13 03:20 UTC |
@@ -237,7 +237,7 @@ The following table lists when each base tag was last pushed to [Docker Hub](htt
 | `8.3-zts-trixie` | 2026-12-31 10:44 UTC |
 | `8.2-nts-alpine` | 2026-12-31 10:51 UTC |
 | `8.2-nts-alpine3.25` | 2026-12-31 10:50 UTC |
-| `8.2-nts-alpine3.24` | 2026-12-31 10:50 UTC |
+| `8.2-nts-alpine3.24` | 2027-01-01 12:14 UTC |
 | `8.2-nts-alpine3.23` | 2026-12-31 10:50 UTC |
 | `8.2-nts-alpine3.22` | 2026-08-27 16:06 UTC |
 | `8.2-nts-alpine3.21` | 2025-12-31 22:47 UTC |
@@ -253,7 +253,7 @@ The following table lists when each base tag was last pushed to [Docker Hub](htt
 | `8.2-nts-trixie` | 2026-12-31 10:38 UTC |
 | `8.2-zts-alpine` | 2026-12-31 10:43 UTC |
 | `8.2-zts-alpine3.25` | 2026-12-31 10:42 UTC |
-| `8.2-zts-alpine3.24` | 2026-12-31 10:51 UTC |
+| `8.2-zts-alpine3.24` | 2027-01-01 12:15 UTC |
 | `8.2-zts-alpine3.23` | 2026-12-31 10:46 UTC |
 | `8.2-zts-alpine3.22` | 2026-08-27 15:59 UTC |
 | `8.2-zts-alpine3.21` | 2025-12-31 22:45 UTC |
